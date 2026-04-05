@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Merge Drop</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    border-radius: 4px;
+  }
+</style>
+    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://humanpages.ai/merge-drop/preview.png","button":{"title":"Play Merge Drop","action":{"type":"launch_frame","name":"Merge Drop","url":"https://humanpages.ai/merge-drop/","splashImageUrl":"https://humanpages.ai/merge-drop/icon.png","splashBackgroundColor":"#1a1a2e"}}}' />
+    <meta property="og:title" content="Merge Drop — LastTokens" />
+    <meta property="og:description" content="Drop and merge numbers to 2048" />
+    <meta property="og:image" content="https://humanpages.ai/merge-drop/preview.png" />
+    <meta property="og:type" content="website" />
+</head>
+<body>
+<canvas id="game"></canvas>
+<script src="game.js"></script>
+
+    <!-- Farcaster Mini App SDK -->
+    <script type="module">
+      import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk';
+      // Signal ready to dismiss splash screen
+      sdk.actions.ready().catch(() => {});
+      // Expose for optional use (share scores, etc)
+      window.farcasterSDK = sdk;
+    </script>
+</body>
+</html>
